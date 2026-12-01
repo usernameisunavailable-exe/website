@@ -1,0 +1,628 @@
+:root {
+  --bg: #181818;
+  --mtext: #eeeeee;
+  --stext: #cccccc;
+  --ntext: #dddddd;
+  --ms-frame: #222222;
+  --ms-panel: #1c1c1c;
+  --ms-cell-up: #2e2e2e;
+  --ms-cell-up-hover: #3a3a3a;
+  --ms-cell-down: #181818;
+  --ms-bevel-light: #4a4a4a;
+  --ms-bevel-dark: #101010;
+  --ms-border: #333333;
+  --ms-grid-line: #262626;
+  --ms-counter-bg: #111111;
+  --ms-blast-bg: #7a1f1f;
+}
+
+/* -----------------------------------------
+   GLOBAL TYPOGRAPHY & COLORS
+----------------------------------------- */
+@font-face {
+  font-family: 'AtkynsonMono';
+  src: url('../font.woff2') format('woff2'), url('./font.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--stext);
+  font-family: 'AtkynsonMono', monospace;
+  text-shadow: 0px 0px 3px rgba(204, 204, 204, 0.4);
+  /* NOTE: Removed 'overflow: hidden' so your Arch and About pages can scroll! */
+}
+
+/* Grouping these saves you a ton of lines */
+h1,
+h2 {
+  color: var(--mtext);
+}
+
+h3,
+h4,
+ul,
+h5,
+h6 {
+  color: var(--ntext);
+}
+
+p,
+li,
+.subtext {
+  color: var(--stext);
+}
+
+a {
+  color: var(--mtext);
+}
+
+h5 {
+  text-align: center;
+}
+
+/* -----------------------------------------
+   INDEX PAGE: TERMINAL LINKS
+----------------------------------------- */
+.terminal-box {
+  width: min-content;
+  margin: 0 auto;
+  padding: 10px 15px;
+  text-align: left;
+}
+
+.links {
+  display: block;
+  background-color: var(--bg);
+  color: var(--stext);
+  text-decoration: none;
+  transition: 0.07s ease;
+}
+
+.links:hover {
+  background-color: var(--stext);
+  color: var(--bg);
+}
+
+#motd:hover {
+  transition: 0.05s ease;
+  transform-origin: center;
+  transform: scale(1.06);
+}
+
+#motd {
+  transition: 0.05s ease;
+  transform-origin: center;
+}
+
+/* -----------------------------------------
+   NODES & LOGOS
+----------------------------------------- */
+#node {
+  margin: 0.2%;
+}
+
+#logo,
+#logom {
+  color: var(--mtext);
+  /* letter-spacing: 0.6em; */
+  margin: 0.2%;
+  margin-top: 0px;
+  transition: 0.2s ease;
+}
+
+#logo {
+  display: inline-block;
+  font-size: 35px;
+  text-align: left;
+}
+
+#logo a {
+  color: var(--mtext);
+  text-decoration: none;
+}
+
+#logo:hover {
+  transform-origin: left;
+  transform: scale(1.04);
+}
+
+#logom {
+  font-size: 46px;
+  text-align: center;
+  /* Fixed: Handled here instead of the invalid HTML attribute */
+}
+
+#logom:hover {
+  transform-origin: center;
+  transform: scale(1.06);
+}
+
+/* -----------------------------------------
+   ARCH PAGE: SEARCH & DOTFILES LIST
+----------------------------------------- */
+#searchbox {
+  font: inherit;
+  background-color: var(--bg);
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 100%;
+  outline: none;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 1px solid var(--bg);
+  margin-bottom: 12px;
+  color: var(--stext);
+}
+
+#list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#list li a {
+  border: 1px solid var(--bg);
+  margin-top: -1px;
+  background-color: var(--bg);
+  padding: 10px;
+  margin: 0.2%;
+  font-size: 14px;
+  color: var(--mtext);
+  display: block;
+  text-decoration: none;
+}
+
+#list li a:hover:not(.header) {
+  background-color: var(--stext);
+  color: var(--bg);
+}
+
+/* -----------------------------------------
+   MINESWEEPER: CONFIG, CONTROLS & LEGEND
+----------------------------------------- */
+form[name="frmConfig"] {
+  width: fit-content;
+  margin: 40px auto;
+  padding: 16px 20px;
+  background-color: var(--ms-panel);
+  border: 1px solid var(--ms-border);
+}
+
+form[name="frmConfig"] table {
+  border-collapse: collapse;
+}
+
+form[name="frmConfig"] td {
+  padding: 6px 10px;
+  color: var(--stext);
+}
+
+form[name="frmConfig"] tr:first-child td {
+  color: var(--mtext);
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ms-border);
+}
+
+form[name="frmConfig"] tr:last-child td {
+  padding-top: 12px;
+  text-align: center;
+}
+
+input[type="text"] {
+  font: inherit;
+  background-color: var(--bg);
+  color: var(--mtext);
+  border: 1px solid var(--ms-bevel-light);
+  padding: 5px 8px;
+  outline: none;
+  width: 90px;
+}
+
+input[type="text"]:focus {
+  border-color: var(--mtext);
+}
+
+input[type="button"],
+input[type="reset"],
+button {
+  font: inherit;
+  background-color: var(--bg);
+  color: var(--stext);
+  border: 1px solid var(--ms-bevel-light);
+  padding: 6px 14px;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: 0.07s ease;
+}
+
+input[type="button"]:hover,
+input[type="reset"]:hover,
+button:hover {
+  background-color: var(--stext);
+  color: var(--bg);
+  text-shadow: none;
+}
+
+input[type="button"]:active,
+input[type="reset"]:active,
+button:active {
+  background-color: var(--mtext);
+  color: var(--bg);
+}
+
+#playground {
+  margin: 24px auto 16px auto;
+}
+
+body > p {
+  text-align: center;
+  margin: 12px auto;
+}
+
+body > table {
+  margin: 10px auto 24px auto;
+  border-collapse: collapse;
+  background-color: var(--ms-panel);
+  border: 1px solid var(--ms-border);
+}
+
+body > table td {
+  padding: 6px 12px;
+  color: var(--stext);
+  border-bottom: 1px solid var(--ms-grid-line);
+  vertical-align: middle;
+}
+
+body > table tr:last-child td {
+  border-bottom: none;
+}
+
+body > table td:first-child {
+  text-align: center;
+}
+
+/* -----------------------------------------
+   MINESWEEPER: BOARD & CELLS
+----------------------------------------- */
+.button_up {
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  padding: 1px;
+  margin: 0px;
+  border-left: 2px solid var(--ms-bevel-light);
+  border-top: 2px solid var(--ms-bevel-light);
+  border-right: 2px solid var(--ms-bevel-dark);
+  border-bottom: 2px solid var(--ms-bevel-dark);
+  background-color: var(--ms-cell-up);
+  color: var(--mtext);
+  font-size: 15px;
+  box-sizing: content-box;
+}
+
+.button_down {
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  padding-left: 2px;
+  padding-top: 2px;
+  padding-bottom: 0px;
+  padding-right: 0px;
+  margin: 0px;
+  border-left: 2px solid var(--ms-bevel-dark);
+  border-top: 2px solid var(--ms-bevel-dark);
+  border-right: 2px solid var(--ms-bevel-light);
+  border-bottom: 2px solid var(--ms-bevel-light);
+  background-color: var(--ms-cell-down);
+  color: var(--stext);
+  font-size: 15px;
+  box-sizing: content-box;
+}
+
+.img_button_up {
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  padding: 1px;
+  margin: 0px;
+  border-left: 2px solid var(--ms-bevel-light);
+  border-top: 2px solid var(--ms-bevel-light);
+  border-right: 2px solid var(--ms-bevel-dark);
+  border-bottom: 2px solid var(--ms-bevel-dark);
+  background-color: var(--ms-cell-up);
+  font-size: 1px;
+  box-sizing: content-box;
+}
+
+.img_button_up:hover {
+  background-color: var(--ms-cell-up-hover);
+}
+
+.img_button_down {
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  padding: 1px;
+  margin: 0px;
+  border-left: 2px solid var(--ms-bevel-dark);
+  border-top: 2px solid var(--ms-bevel-dark);
+  border-right: 2px solid var(--ms-bevel-light);
+  border-bottom: 2px solid var(--ms-bevel-light);
+  background-color: var(--ms-cell-down);
+  font-size: 1px;
+  box-sizing: content-box;
+}
+
+.container_border {
+  padding: 0px;
+  margin: 0px;
+  border: 1px solid var(--ms-bevel-dark);
+  box-sizing: content-box;
+}
+
+/* Legacy table layout classes from original stylesheet */
+.main_table {
+  padding: 0px;
+  margin: 0px;
+  border-collapse: collapse;
+}
+
+.main_table td {
+  margin: 0px;
+  padding: 0px;
+  font-weight: bold;
+  border: 6px solid var(--ms-frame);
+}
+
+.panle_down_table {
+  margin: 0px;
+  padding: 3px;
+  background: var(--ms-panel);
+  border-top: 2px solid var(--ms-bevel-dark);
+  border-left: 2px solid var(--ms-bevel-dark);
+  border-bottom: 2px solid var(--ms-bevel-light);
+  border-right: 2px solid var(--ms-bevel-light);
+}
+
+.function_bar_table {
+  margin: 0px;
+  padding: 0px;
+  border-collapse: collapse;
+}
+
+/* Main Minesweeper frame */
+.main_container {
+  margin: 0px auto;
+  padding: 0px;
+  background-color: var(--ms-frame);
+  border: 6px solid var(--ms-frame);
+  outline: 1px solid var(--ms-bevel-light);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.55);
+  box-sizing: content-box;
+}
+
+.function_bar_div {
+  margin: 0px;
+  padding: 0px;
+  border: 0px;
+  border-bottom: 6px solid var(--ms-frame);
+}
+
+.main_frame_div {
+  margin: 0px;
+  padding: 0px;
+  border: 0px;
+}
+
+.panle_down_div {
+  text-align: center;
+  margin: 0px;
+  padding: 6px;
+  overflow: hidden;
+  background: var(--ms-panel);
+  border-top: 2px solid var(--ms-bevel-dark);
+  border-left: 2px solid var(--ms-bevel-dark);
+  border-bottom: 2px solid var(--ms-bevel-light);
+  border-right: 2px solid var(--ms-bevel-light);
+}
+
+.function_left_div,
+.function_right_div {
+  text-align: center;
+  width: 45px;
+  margin: 0px;
+  padding: 1px;
+  border-left: 2px solid var(--ms-bevel-dark);
+  border-top: 2px solid var(--ms-bevel-dark);
+  border-bottom: 2px solid var(--ms-bevel-light);
+  border-right: 2px solid var(--ms-bevel-light);
+  background: var(--ms-counter-bg);
+  color: var(--mtext);
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 24px;
+  font-family: 'AtkynsonMono', monospace;
+  text-shadow: 0 0 5px rgba(238, 238, 238, 0.45);
+}
+
+.function_left_div {
+  float: left;
+}
+
+.function_right_div {
+  float: right;
+}
+
+.function_mid_div {
+  width: 32px;
+  margin: auto;
+  padding: 0px;
+}
+
+.mine_area_table {
+  margin: 0px;
+  padding: 0px;
+  border-collapse: collapse;
+}
+
+.mine_area_table tr td {
+  margin: 0px;
+  padding: 0px;
+}
+
+.panle_down_nopadding_div {
+  text-align: left;
+  margin: 0px;
+  padding: 0px;
+  background: var(--ms-panel);
+  border-top: 3px solid var(--ms-bevel-dark);
+  border-left: 3px solid var(--ms-bevel-dark);
+  border-bottom: 3px solid var(--ms-bevel-light);
+  border-right: 3px solid var(--ms-bevel-light);
+}
+
+.mine_up {
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  padding: 1px;
+  margin: 0px;
+  border-left: 2px solid var(--ms-bevel-light);
+  border-top: 2px solid var(--ms-bevel-light);
+  border-right: 2px solid var(--ms-bevel-dark);
+  border-bottom: 2px solid var(--ms-bevel-dark);
+  background-color: var(--ms-cell-up);
+  color: var(--mtext);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: bold;
+  user-select: none;
+  box-sizing: content-box;
+}
+
+.mine_up:hover {
+  background-color: var(--ms-cell-up-hover);
+}
+
+.mine_down,
+.mine_down_1,
+.mine_down_2,
+.mine_down_3,
+.mine_down_4,
+.mine_down_5,
+.mine_down_6,
+.mine_down_7,
+.mine_down_8 {
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  padding: 1px;
+  margin: 0px;
+  border: 2px solid var(--ms-cell-down);
+  box-shadow: inset 1px 1px 0 var(--ms-grid-line);
+  background-color: var(--ms-cell-down);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: bold;
+  user-select: none;
+  box-sizing: content-box;
+}
+
+.mine_down_1 {
+  color: #6cb6ff;
+}
+
+.mine_down_2 {
+  color: #7ee787;
+}
+
+.mine_down_3 {
+  color: #ff7b72;
+}
+
+.mine_down_4 {
+  color: #b392f0;
+}
+
+.mine_down_5 {
+  color: #ffa657;
+}
+
+.mine_down_6 {
+  color: #56d4dd;
+}
+
+.mine_down_7 {
+  color: #eeeeee;
+}
+
+.mine_down_8 {
+  color: #999999;
+}
+
+.mine_down_bomb {
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  padding: 1px;
+  margin: 0px;
+  border: 2px solid var(--ms-cell-down);
+  box-shadow: inset 1px 1px 0 var(--ms-grid-line);
+  background-color: var(--ms-cell-down);
+  color: var(--ms-cell-down);
+  font-size: 1px;
+  line-height: 18px;
+  font-weight: bold;
+  box-sizing: content-box;
+}
+
+.mine_down_bomb_blast {
+  text-align: center;
+  vertical-align: middle;
+  cursor: default;
+  padding: 1px;
+  margin: 0px;
+  border: 2px solid var(--ms-blast-bg);
+  box-shadow: inset 1px 1px 0 #a33333;
+  background-color: var(--ms-blast-bg);
+  color: var(--ms-blast-bg);
+  font-size: 1px;
+  line-height: 18px;
+  font-weight: bold;
+  box-sizing: content-box;
+}
+
+/* Dark-mode icon visibility */
+.mine_up img,
+.mine_down_bomb img,
+.mine_down_bomb_blast img {
+  vertical-align: middle;
+}
+
+img[src$="bomb.gif"] {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+img[src$="flag.gif"] {
+  filter: drop-shadow(0 0 1px rgba(238, 238, 238, 0.55));
+}
+
+img[src$="blast.gif"] {
+  filter: drop-shadow(0 0 1px rgba(238, 238, 238, 0.45));
+}
+
+/* -----------------------------------------
+   LARGE SCREEN SCALING
+----------------------------------------- */
+@media (min-width: 2560px) {
+  body {
+    transform: scale(1.5);
+    transform-origin: top center;
+    margin-top: 5%;
+  }
+}
