@@ -213,7 +213,7 @@ form[name="frmConfig"] tr:last-child td {
   text-align: center;
 }
 
-input[type="text"] {
+form[name="frmConfig"] input[type="text"] {
   font: inherit;
   background-color: var(--bg);
   color: var(--mtext);
@@ -223,13 +223,13 @@ input[type="text"] {
   width: 90px;
 }
 
-input[type="text"]:focus {
+form[name="frmConfig"] input[type="text"]:focus {
   border-color: var(--mtext);
 }
 
-input[type="button"],
-input[type="reset"],
-button {
+form[name="frmConfig"] input[type="button"],
+form[name="frmConfig"] input[type="reset"],
+#playground ~ p input[type="button"] {
   font: inherit;
   background-color: var(--bg);
   color: var(--stext);
@@ -240,17 +240,17 @@ button {
   transition: 0.07s ease;
 }
 
-input[type="button"]:hover,
-input[type="reset"]:hover,
-button:hover {
+form[name="frmConfig"] input[type="button"]:hover,
+form[name="frmConfig"] input[type="reset"]:hover,
+#playground ~ p input[type="button"]:hover {
   background-color: var(--stext);
   color: var(--bg);
   text-shadow: none;
 }
 
-input[type="button"]:active,
-input[type="reset"]:active,
-button:active {
+form[name="frmConfig"] input[type="button"]:active,
+form[name="frmConfig"] input[type="reset"]:active,
+#playground ~ p input[type="button"]:active {
   background-color: var(--mtext);
   color: var(--bg);
 }
@@ -259,30 +259,30 @@ button:active {
   margin: 24px auto 16px auto;
 }
 
-body > p {
+#playground ~ p {
   text-align: center;
   margin: 12px auto;
 }
 
-body > table {
+#playground ~ table {
   margin: 10px auto 24px auto;
   border-collapse: collapse;
   background-color: var(--ms-panel);
   border: 1px solid var(--ms-border);
 }
 
-body > table td {
+#playground ~ table td {
   padding: 6px 12px;
   color: var(--stext);
   border-bottom: 1px solid var(--ms-grid-line);
   vertical-align: middle;
 }
 
-body > table tr:last-child td {
+#playground ~ table tr:last-child td {
   border-bottom: none;
 }
 
-body > table td:first-child {
+#playground ~ table td:first-child {
   text-align: center;
 }
 
